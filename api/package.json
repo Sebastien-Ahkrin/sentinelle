@@ -4,16 +4,24 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "lint": "oxlint",
+    "dev": "node --env-file=./../.env --watch src/index.ts",
+    "check:lint": "oxlint",
+    "check:prettier": "prettier . --check",
+    "check:types": "tsc --noEmit",
     "lint:fix": "oxlint --fix",
-    "prettier": "prettier . --check",
     "prettier:fix": "prettier . --write"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
+    "@types/mongodb": "^4.0.6",
+    "@types/node": "^26.6.11",
     "oxlint": "^1.96.0",
     "prettier": "^3.10.2",
+    "tsc-watch": "^7.2.1",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0"
   }
 }
