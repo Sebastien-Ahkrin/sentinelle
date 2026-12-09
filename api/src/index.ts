@@ -1,9 +1,7 @@
-import { TrainingDatabase } from "./database/index.ts"
+import { Router } from "./router/index.ts"
 
-async function main() {
-  const client = new TrainingDatabase()
-
-  await client.insert({
+/*
+await client.insert({
     title: "Training test",
     goal: "Training test goal",
     date: new Date(),
@@ -18,6 +16,18 @@ async function main() {
       notes: "",
     },
   })
+ */
+
+async function main() {
+  const router = new Router()
+
+  router.get("/", async (request, reply, database) => {
+    const collection = database.db?.collection("training")
+    return collection?.find().toArray()
+  })
+
+  router.listen(8080)
 }
 
-main().catch()
+// oxlint-disable-next-line no-console
+main().catch(console.error)
