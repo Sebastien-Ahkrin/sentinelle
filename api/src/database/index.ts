@@ -1,11 +1,12 @@
-import { MongoClient, type Document } from "mongodb"
+import { MongoClient } from "mongodb"
+import type { Training } from "../types/training.ts"
 
-export class Database {
+const dbName = "sentinelle"
+
+export class TrainingDatabase {
   private client: MongoClient
-  private readonly dbName: string
 
-  public constructor(dbName: string) {
-    this.dbName = dbName
+  public constructor() {
     this.client = new MongoClient(process.env.MONGODB_URL || "")
     void this.client.connect()
 
@@ -14,7 +15,7 @@ export class Database {
   }
 
   private db() {
-    return this.client.db(this.dbName)
+    return this.client.db(dbName)
   }
 
   public async collection(name: string) {
@@ -22,8 +23,13 @@ export class Database {
     return database.collection(name)
   }
 
-  public async insert<T extends Document>(where: string, data: T) {
-    const collection = await this.collection(where)
+  public async insert(data: Training) {
+    const collection = await this.collection("training")
     return collection.insertOne(data)
+  }
+
+  public async find(title: string, date: Date) {
+    const collection = await this.collection("training")
+    return collection.findOne({ title, date })
   }
 }

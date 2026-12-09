@@ -1,11 +1,22 @@
-import { Database } from "./database/index.ts"
+import { TrainingDatabase } from "./database/index.ts"
 
 async function main() {
-  const client = new Database("sentinelle")
+  const client = new TrainingDatabase()
 
-  await client.insert("training", {
+  await client.insert({
     title: "Training test",
-    arrows: 5,
+    goal: "Training test goal",
+    date: new Date(),
+    arrows: {
+      planned: 300,
+      shot: 120,
+    },
+    focus: ["Alignment", "Anchor"],
+    review: {
+      mentalGoalRespected: 3,
+      feeling: 4,
+      notes: "",
+    },
   })
 }
 
