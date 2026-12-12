@@ -3,27 +3,18 @@ import { Router } from "./router/index.ts"
 import { DateTimeResolver } from "graphql-scalars"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import type { Training } from "./types/training.ts"
+import type { IResolvers } from "mercurius"
 
 const schema = readFileSync(
   join(import.meta.dirname, "types", "schema.graphql"),
   "utf8",
 )
 
-const resolvers = {
+const resolvers: IResolvers = {
   DateTime: DateTimeResolver,
   Query: {
-    Training: async (): Promise<Training> => {
-      return {
-        title: "Séance du Samedi 12/12",
-        goal: "Confiance",
-        date: new Date(),
-        arrows: {
-          planned: 60,
-          shot: 180,
-        },
-        focus: ["ancrage"],
-      }
+    Trainings: async (_parent, _args, { app }) => {
+      return app.mongo.db!.collection("trainings").find().toArray()
     },
   },
 }

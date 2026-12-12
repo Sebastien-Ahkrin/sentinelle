@@ -12,6 +12,7 @@ type TrainingReview {
 }
 
 type Training {
+    _id: ID!
     title: String
     goal: String
     date: DateTime
@@ -21,5 +22,5 @@ type Training {
 }
 
 type Query {
-    Training: Training
+    Trainings: [Training!]!
 }
