@@ -1,37 +1,25 @@
-import Fastify, {
-  type FastifyInstance,
-  type FastifyReply,
-  type FastifyRequest,
-} from "fastify"
-
-import FastifyMongo, {
-  type FastifyMongoNestedObject,
-  type FastifyMongoObject,
-} from "@fastify/mongodb"
-
-type Database = FastifyMongoObject & FastifyMongoNestedObject
-
-type RouterCallback = (
-  request: FastifyRequest,
-  reply: FastifyReply,
-  database: Database,
-) => Promise<unknown>
+import Fastify, { type FastifyInstance } from "fastify"
+import FastifyMongo from "@fastify/mongodb"
+import Mercurius, { type IResolvers } from "mercurius"
 
 export class Router {
   private fastify: FastifyInstance
 
-  public constructor() {
+  public constructor(
+    schema: string,
+    resolvers: IResolvers<unknown, Mercurius.MercuriusContext>,
+  ) {
     this.fastify = Fastify({ logger: true })
 
     this.fastify.register(FastifyMongo, {
       forceClose: true,
       url: process.env.MONGODB_URL || "",
     })
-  }
 
-  public get(route: string, callback: RouterCallback) {
-    this.fastify.get(route, (request, reply) => {
-      return callback(request, reply, this.fastify.mongo)
+    this.fastify.register(Mercurius, {
+      schema,
+      resolvers,
+      graphiql: true,
     })
   }
 

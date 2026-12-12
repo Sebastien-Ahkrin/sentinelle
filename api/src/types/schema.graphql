@@ -1,0 +1,25 @@
+scalar DateTime
+
+type TrainingArrows {
+    planned: Int!
+    shot: Int!
+}
+
+type TrainingReview {
+    mentalGoalRespected: Int!
+    feeling: Int!
+    notes: String!
+}
+
+type Training {
+    title: String
+    goal: String
+    date: DateTime
+    arrows: TrainingArrows!
+    focus: [String!]!
+    review: TrainingReview
+}
+
+type Query {
+    Training: Training
+}
