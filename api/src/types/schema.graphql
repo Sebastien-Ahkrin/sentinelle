@@ -2,7 +2,7 @@ scalar DateTime
 
 type TrainingArrows {
     planned: Int!
-    shot: Int!
+    shot: Int
 }
 
 type TrainingReview {
@@ -13,9 +13,9 @@ type TrainingReview {
 
 type Training {
     _id: ID!
-    title: String
-    goal: String
-    date: DateTime
+    title: String!
+    goal: String!
+    date: DateTime!
     arrows: TrainingArrows!
     focus: [String!]!
     review: TrainingReview
@@ -23,4 +23,20 @@ type Training {
 
 type Query {
     Trainings: [Training!]!
+}
+
+input TrainingArrowsInput {
+    planned: Int!
+}
+
+input TrainingInput {
+    title: String!
+    goal: String!
+    date: DateTime!
+    arrows: TrainingArrowsInput!
+    focus: [String!]!
+}
+
+type Mutation {
+    createTraining(input: TrainingInput!): ID!
 }

@@ -4,6 +4,7 @@ import { DateTimeResolver } from "graphql-scalars"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import type { IResolvers } from "mercurius"
+import { type TrainingInput } from "./types/training.ts"
 
 const schema = readFileSync(
   join(import.meta.dirname, "types", "schema.graphql"),
@@ -15,6 +16,17 @@ const resolvers: IResolvers = {
   Query: {
     Trainings: async (_parent, _args, { app }) => {
       return app.mongo.db!.collection("trainings").find().toArray()
+    },
+  },
+  Mutation: {
+    createTraining: async (_, args, { app }) => {
+      const { input } = args as { input: TrainingInput }
+
+      const result = await app.mongo
+        .db!.collection("trainings")
+        .insertOne(input)
+
+      return result.insertedId
     },
   },
 }

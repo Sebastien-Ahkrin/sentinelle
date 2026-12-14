@@ -17,3 +17,15 @@ export interface Training {
   focus: string[]
   review?: TrainingReview
 }
+
+interface TrainingArrowsInput {
+  planned: int
+}
+
+export interface TrainingInput {
+  title: string
+  goal: string
+  date: Date
+  arrows: TrainingArrowsInput
+  focus: string[]
+}
