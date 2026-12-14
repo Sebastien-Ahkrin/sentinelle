@@ -6,6 +6,8 @@ import { join } from "node:path"
 import type { IResolvers } from "mercurius"
 import { type TrainingInput } from "./types/training.ts"
 
+import { trainingInput } from "./types/validation/input.ts"
+
 const schema = readFileSync(
   join(import.meta.dirname, "types", "schema.graphql"),
   "utf8",
@@ -21,10 +23,9 @@ const resolvers: IResolvers = {
   Mutation: {
     createTraining: async (_, args, { app }) => {
       const { input } = args as { input: TrainingInput }
+      const { data } = await trainingInput.safeParse(input)
 
-      const result = await app.mongo
-        .db!.collection("trainings")
-        .insertOne(input)
+      const result = await app.mongo.db!.collection("trainings").insertOne(data)
 
       return result.insertedId
     },

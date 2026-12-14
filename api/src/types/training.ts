@@ -1,3 +1,7 @@
+import { z } from "zod"
+
+import { trainingInput } from "./validation/input.ts"
+
 interface TrainingReview {
   mentalGoalRespected: number
   feeling: number
@@ -18,14 +22,4 @@ export interface Training {
   review?: TrainingReview
 }
 
-interface TrainingArrowsInput {
-  planned: int
-}
-
-export interface TrainingInput {
-  title: string
-  goal: string
-  date: Date
-  arrows: TrainingArrowsInput
-  focus: string[]
-}
+export type TrainingInput = z.input<typeof trainingInput>
