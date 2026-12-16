@@ -15,3 +15,8 @@ export const trainingInput = requiredObject({
   }),
   focus: requiredArray(requiredString()),
 })
+
+export const updateArrowsShot = requiredObject({
+  id: requiredString(),
+  shot: requiredInt(),
+})

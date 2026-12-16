@@ -25,18 +25,19 @@ type Query {
     Trainings: [Training!]!
 }
 
-input TrainingArrowsInput {
+input CreateTrainingArrowsInput {
     planned: Int!
 }
 
-input TrainingInput {
+input CreateTrainingInput {
     title: String!
     goal: String!
     date: DateTime!
-    arrows: TrainingArrowsInput!
+    arrows: CreateTrainingArrowsInput!
     focus: [String!]!
 }
 
 type Mutation {
-    createTraining(input: TrainingInput!): ID!
+    createTraining(input: CreateTrainingInput!): ID!
+    updateArrowsShot(id: ID!, shot: Int!): Training!
 }
