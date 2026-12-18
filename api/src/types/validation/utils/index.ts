@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { type SomeType } from "zod/v4/core"
 
 const requiredMessage = "This field is required"
 
@@ -18,6 +19,6 @@ export function requiredInt(min = 0, max = 1000) {
   return z.int({ error: requiredMessage }).min(min).max(max)
 }
 
-export function requiredArray(elements: unknown[]) {
+export function requiredArray<T extends SomeType>(elements: T) {
   return z.array(elements, { error: requiredMessage })
 }

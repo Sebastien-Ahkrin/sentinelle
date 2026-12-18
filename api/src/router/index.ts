@@ -5,10 +5,7 @@ import Mercurius, { type IResolvers } from "mercurius"
 export class Router {
   private fastify: FastifyInstance
 
-  public constructor(
-    schema: string,
-    resolvers: IResolvers<unknown, Mercurius.MercuriusContext>,
-  ) {
+  public constructor(schema: string, resolvers: IResolvers<unknown>) {
     this.fastify = Fastify({ logger: true })
 
     this.fastify.register(FastifyMongo, {

@@ -20,3 +20,7 @@ export const updateArrowsShot = requiredObject({
   id: requiredString(),
   shot: requiredInt(),
 })
+
+export const getTrainingInput = requiredObject({
+  id: requiredString(),
+})

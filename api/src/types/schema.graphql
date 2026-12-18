@@ -21,10 +21,6 @@ type Training {
     review: TrainingReview
 }
 
-type Query {
-    Trainings: [Training!]!
-}
-
 input CreateTrainingArrowsInput {
     planned: Int!
 }
@@ -35,6 +31,11 @@ input CreateTrainingInput {
     date: DateTime!
     arrows: CreateTrainingArrowsInput!
     focus: [String!]!
+}
+
+type Query {
+    Training(id: ID!): Training!
+    Trainings: [Training!]!
 }
 
 type Mutation {

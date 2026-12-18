@@ -25,27 +25,31 @@ const resolvers: IResolvers = {
   Mutation: {
     createTraining: async (_, args, { app }) => {
       const { input } = args as { input: TrainingInput }
-      const { data } = await trainingInput.safeParse(input)
+      const { data, error } = trainingInput.safeParse(input)
+
+      if (error) {
+        throw new Error(error.message)
+      }
 
       const result = await app.mongo.db!.collection("trainings").insertOne(data)
 
       return result.insertedId
     },
     updateArrowsShot: async (_, args, { app }) => {
-      const { data } = await updateArrowsShot.safeParse(args)
+      const { data, error } = updateArrowsShot.safeParse(args)
 
-      const objectToUpdate = await app.mongo
-        .db!.collection("trainings")
-        .findOneAndUpdate(
-          { _id: new ObjectId(data.id) },
-          {
-            $set: {
-              "arrows.shot": data.shot,
-            },
+      if (error) {
+        throw new Error(error.message)
+      }
+
+      return app.mongo.db!.collection("trainings").findOneAndUpdate(
+        { _id: new ObjectId(data.id) },
+        {
+          $set: {
+            "arrows.shot": data.shot,
           },
-        )
-
-      return objectToUpdate
+        },
+      )
     },
   },
 }
